@@ -91,7 +91,6 @@
     { id: 'journal', title: 'Travel Log' },
     { id: 'corner', title: 'Junk Drawer' },
     { id: 'findme', title: 'Weblinks' },
-    { id: 'music', title: 'Jukebox' },
     { id: 'recycle', title: 'Recycle Bin' },
   ];
 
@@ -370,7 +369,7 @@
     if (renderFn && dataName) {
       K.renderInto(container, dataName, renderFn);
     } else {
-      // No content yet (Jukebox, Recycle Bin) — keep the coming-soon body.
+      // No content yet (Recycle Bin) — keep the coming-soon body.
       container.append(comingSoonBody());
     }
     createWindow(folder.id, folder.title, container);

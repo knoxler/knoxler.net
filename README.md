@@ -15,14 +15,14 @@ The full plan, art direction, and rules live in **[CLAUDE.md](CLAUDE.md)**. Read
 |---|---|---|
 | **1. Static desktop** | CRT frame, placeholder wallpaper, desktop icons, draggable windows, taskbar, Quick View, Settings | ✅ Done |
 | **2. Content** | Every content window filled from `data/*.json`; Quick View filled | ✅ Done |
-| **3. Polish** | CRT boot animation ✅, flicker ✅, frog tips ✅, giscus code ✅ (needs IDs) · Jukebox (skipped for now), custom domain ⬜ | 🚧 **In progress (current)** |
+| **3. Polish** | CRT boot animation ✅, flicker ✅, frog tips ✅, giscus code ✅ (needs IDs) · Jukebox (removed from desktop), custom domain ⬜ | 🚧 **In progress (current)** |
 | 4. Interactive | Layered parallax wallpaper, clickable wallpaper, achievement popups | ⬜ Not started |
 | 5. The Room | Wasteland hideout around the CRT (lamp → horror mode, radio, polaroids, Mountain-Time sky) | ⬜ Not started |
 | 6. Secrets | Key hunt, horror easter eggs, creepy frog | ⬜ Not started |
 
 ### What's built (Phases 1–2)
 
-- **The whole desktop:** monitor, 14 desktop icons, windows you can open / close / minimize / drag, taskbar, start menu, live clock, and a **Settings** window (toggle CRT flicker + motion; respects the browser's `prefers-reduced-motion`).
+- **The whole desktop:** monitor, 13 desktop icons, windows you can open / close / minimize / drag, taskbar, start menu, live clock, and a **Settings** window (toggle CRT flicker + motion; respects the browser's `prefers-reduced-motion`).
 - **Every content window reads from its JSON file** — no hard-coded text (window names below are the 90s-flavored desktop labels):
   - README.txt, Order Form, knoxlerTV, My School, Junk Drawer, Weblinks → clean simple layouts.
   - **My Documents / Games** → cards (screenshot, role, tech chips, description, link buttons); Games can be flagged **"coming soon."**
@@ -30,7 +30,7 @@ The full plan, art direction, and rules live in **[CLAUDE.md](CLAUDE.md)**. Read
   - **Guestbook** → cards with optional cover + rating badge, each linking to the full review.
   - **Trophy Case** → a big total score at top (sum of **unlocked** points), grouped by Work / Art / Streaming / Life, locked ones dimmed with a hint.
 - **Quick View** (`quick.html`) — the clean one-page recruiter view, filled from the same data: projects, games (with role), recent reviews, skills, resume, contact.
-- **Jukebox and Recycle Bin** still show "Coming soon" — *intentional*. The Jukebox is skipped for now; both land in a later phase.
+- **Recycle Bin** still shows "Coming soon" — *intentional*, it lands in a later phase.
 
 ### What's new in Phase 3 (so far)
 
@@ -39,7 +39,8 @@ The full plan, art direction, and rules live in **[CLAUDE.md](CLAUDE.md)**. Read
 - **CRT TV static** (`css/main.css`) — a faint moving grain layer over the desktop and windows. It's a **generated noise tile** (an inline SVG data URI — no art file, allowed by the CSP's `img-src data:`) drifting in a few slow steps per second at very low opacity. `pointer-events: none`, so it never blocks clicks. It's gated on the **same** flicker + motion Settings toggles and is completely off (not just frozen) under motion-off / `prefers-reduced-motion`. It only exists on the desktop (`index.html`) — **Quick View stays clean with no CRT effects.**
 - **Frog assistant tips** (`js/frog.js`) — click the frog for a speech-bubble tip. Tips live in **`data/frog-tips.json`** (a plain array of strings — add your own there). Friendly for now; the creepy frog is Phase 6.
 - **Giscus comments** (`K.comments` in `js/lib.js`, at the bottom of the **Junk Drawer** window) — the code is done. It reads config from **`data/comments.json`** and, while `repoId`/`categoryId` are still blank, shows "Comments are coming soon." and loads nothing from giscus. To turn comments on: fill both IDs in that file (from the giscus.app embed generator) and turn **Discussions** on in the repo (which needs to be public). The CSP already allows giscus; because it blocks the style tag giscus adds, the frame's `width: 100%` lives in `css/content.css`.
-- **Jukebox** — skipped for now; the window keeps showing "Coming soon."
+- **Jukebox** — removed from the desktop (no icon, no Start-menu entry). The window idea stays for a later phase (Phase 5 room radio, etc.).
+- **Desktop icon labels** — folder names and the "32×32" placeholder labels inside icon slots are white with a dark drop shadow, so they read on the wallpaper. The frog placeholder keeps its dashed frame.
 
 ---
 
@@ -128,7 +129,7 @@ Art is swappable by dropping a PNG into `assets/` with the exact name — **no c
 
 **Next goal: rework the phone experience** — the mobile layout (currently a tappable icon grid) gets a proper end-to-end rework so it feels intentional, not a shrunken desktop. *(Planned, not started — see "Next up" in CLAUDE.md.)*
 
-Done: CRT boot animation ✅, flicker + scanlines ✅, frog assistant tips ✅, giscus comments code ✅ (still needs its IDs). Skipped for now: Jukebox.
+Done: CRT boot animation ✅, flicker + scanlines ✅, frog assistant tips ✅, giscus comments code ✅ (still needs its IDs). Removed from the desktop: Jukebox.
 
 Pick up here:
 

@@ -27,7 +27,7 @@ It has two jobs that must never fight each other:
 | Wallpaper — sky bands ×7 | each a full 480×270 canvas (band strip at its y, rest transparent) | Dusk sky split into 7 horizontal bands in `assets/wallpaper/sky/`; odd bands drift left, even right, slow (87.5–150s per loop); details + exact y-positions in `assets/README.md` |
 | Wallpaper — mountains layer | 480×270 | Transparent PNG |
 | Wallpaper — midground layer | 480×270 | Abandoned gas station, neon sign. Transparent PNG |
-| Desktop icons | 32×32 each | 13 of 14 done (about, projects, games, art, commissions, streams, reviews, school, achievements, journal, junk drawer, weblinks, recycle). Still needed: music (Jukebox) |
+| Desktop icons | 32×32 each | 13 of 13 done (about, projects, games, art, commissions, streams, reviews, school, achievements, journal, junk drawer, weblinks, recycle). Jukebox icon removed from the desktop — no music icon needed |
 | Frog assistant sprite | 64×64 | Idle + talking frames later |
 | CRT monitor frame | TBD | Bezel around the screen |
 | Achievement badges | 32×32 each | One per achievement |
@@ -61,7 +61,7 @@ Display names below are what appears on the desktop and in window titles; the in
 - **Travel Log** (field journal) — photo folder for travel, camping, the truck camper build, dirt biking.
 - **Junk Drawer** (my corner) — favorite repos, games, and stuff Knoxler wants to share.
 - **Weblinks** (find me) — contacts window with links to every account across the internet.
-- **Jukebox** (music player) — Winamp-style retro player. **No tracks yet**: ship with an empty playlist and a "no tracks loaded" message. Only music Knoxler owns or has rights to may be added later.
+- **Jukebox** (music player) — Winamp-style retro player. **Removed from the desktop for now** (icon and Start-menu entry are gone). Only music Knoxler owns or has rights to may be added later.
 - **Recycle Bin** (recycle) — looks normal, holds the first clue of the hidden key hunt.
 - **Frog assistant** — Clippy-style frog in the corner that pops up with tips ("Try opening the My Pictures folder"). Later: gets creepy if poked too many times.
 
@@ -123,7 +123,7 @@ Rules:
 
 1. **Static desktop** — CRT frame, static wallpaper placeholder, desktop icons, draggable windows, taskbar, Quick View, Settings. All art as placeholders.
 2. **Content** — fill windows from the data files: README.txt, My Documents, Games, My Pictures, Order Form, knoxlerTV, Guestbook, My School, Trophy Case, Travel Log, Junk Drawer, Weblinks.
-3. **Polish** — CRT flicker + faint TV static ✅ (both skippable, reduced-motion safe; the static is a generated noise tile in `css/main.css`, gated on the same flicker + motion toggles and never shown on Quick View), boot animation ✅ (skippable, reduced-motion safe), frog assistant tips ✅ (tips in `data/frog-tips.json`), giscus comments ✅ (wired at the bottom of Junk Drawer; config in `data/comments.json` — still needs `repoId`/`categoryId` filled in and the repo's Discussions enabled). Jukebox is skipped for now (stays "Coming soon"); custom domain still to do.
+3. **Polish** — CRT flicker + faint TV static ✅ (both skippable, reduced-motion safe; the static is a generated noise tile in `css/main.css`, gated on the same flicker + motion toggles and never shown on Quick View), boot animation ✅ (skippable, reduced-motion safe), frog assistant tips ✅ (tips in `data/frog-tips.json`), giscus comments ✅ (wired at the bottom of Junk Drawer; config in `data/comments.json` — still needs `repoId`/`categoryId` filled in and the repo's Discussions enabled). Jukebox removed from the desktop (no icon, no Start-menu entry); custom domain still to do.
 4. **Interactive** — layered parallax wallpaper, clickable wallpaper events, achievement popups.
 5. **The Room** — the wasteland hideout around the CRT: desk, lamp (horror-mode on-ramp), radio, polaroids, sticky notes, shelf, Mountain-Time sky window, key-hunt keys. Hidden on phones; room art as labeled placeholders.
 6. **Secrets** — key hunt, horror easter eggs, creepy frog.

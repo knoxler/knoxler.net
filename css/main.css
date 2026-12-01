@@ -232,7 +232,9 @@ html[data-motion="off"] .sky-band {
   }
 }
 
-/* ---------- dashed placeholders ---------- */
+/* ---------- placeholder slots (icons / frog) ----------
+   No dashed frame: a slot is just its size label until the art lands,
+   then the image fills it clean (see .asset-img). */
 
 .ph-box {
   display: inline-flex;
@@ -240,8 +242,6 @@ html[data-motion="off"] .sky-band {
   gap: 4px;
   align-items: center;
   justify-content: center;
-  border: 2px dashed rgba(70, 55, 120, 0.55);
-  background: rgba(255, 255, 255, 0.35);
   color: #4a3f78;
   font-family: ui-monospace, Consolas, monospace;
   text-transform: uppercase;
@@ -298,22 +298,19 @@ html[data-motion="off"] .sky-band {
 }
 
 .icon-box {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   padding: 4px;
   font-size: 10px;
-}
-
-.icon.has-asset .icon-box {
-  border-style: solid;
-  background: transparent;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(20, 12, 50, 0.7);
 }
 
 .icon-name {
   font-size: 12px;
   font-weight: 700;
-  color: #241d45;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(20, 12, 50, 0.7);
 }
 
 /* ---------- frog assistant placeholder ---------- */
@@ -326,6 +323,8 @@ html[data-motion="off"] .sky-band {
   height: 64px;
   padding: 4px;
   font-size: 10px;
+  border: 2px dashed rgba(70, 55, 120, 0.55);
+  background: rgba(255, 255, 255, 0.35);
   z-index: 1;
 }
 
@@ -904,12 +903,6 @@ html[data-motion="off"] .crt-static {
 
 .frog {
   cursor: pointer;
-}
-
-/* Once the real 64×64 sprite lands, drop the dashed placeholder frame. */
-.frog.has-asset {
-  border: 0;
-  background: transparent;
 }
 
 .frog-bubble {

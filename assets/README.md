@@ -41,7 +41,7 @@ Layers render sky base → sky (7 bands) → mountains → midground → foregro
 
 ## Desktop icons — 32×32 each, pixel art
 
-`icon-about.png`, `icon-projects.png`, `icon-games.png`, `icon-art.png`, `icon-commissions.png`, `icon-streams.png`, `icon-reviews.png`, `icon-school.png`, `icon-achievements.png`, `icon-journal.png`, `icon-corner.png`, `icon-find-me.png`, `icon-music.png`, `icon-recycle.png`
+`icon-about.png`, `icon-projects.png`, `icon-games.png`, `icon-art.png`, `icon-commissions.png`, `icon-streams.png`, `icon-reviews.png`, `icon-school.png`, `icon-achievements.png`, `icon-journal.png`, `icon-corner.png`, `icon-find-me.png`, `icon-recycle.png`
 
 ## Frog assistant — 64×64
 
