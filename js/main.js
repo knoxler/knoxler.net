@@ -496,7 +496,19 @@
   }
 
   const WALLPAPER_LAYERS = [
-    'wallpaper-sky',
+    // Sky = static base (full canvas, never moves), then 7 drifting bands
+    // (odd left, even right); the rest are static layers. Bands are CSS
+    // backgrounds — the probe only flips their .has-asset flag so the
+    // background-image + drift switch on. The base is a plain img layer,
+    // same path as mountains/midground/foreground.
+    'wallpaper/sky/sky_base',
+    'wallpaper/sky/sky_band_01',
+    'wallpaper/sky/sky_band_02',
+    'wallpaper/sky/sky_band_03',
+    'wallpaper/sky/sky_band_04',
+    'wallpaper/sky/sky_band_05',
+    'wallpaper/sky/sky_band_06',
+    'wallpaper/sky/sky_band_07',
     'wallpaper-mountains',
     'wallpaper-midground',
     'wallpaper-foreground',
@@ -506,28 +518,28 @@
     const boxes = Array.from(document.querySelectorAll('.icon-box[data-asset], .frog[data-asset]'));
     Promise.all(boxes.map((box) => fillAssetBox(box).catch(() => {}))).catch(() => {});
 
-    Promise.all(WALLPAPER_LAYERS.map((name) => probeAsset(name).then((ok) => ({ name, ok }))))
-      .then((results) => {
-        let allPresent = true;
-        results.forEach((r) => {
-          if (!r.ok) {
-            allPresent = false;
-            return;
+    // Wallpaper layers are independent: each one swaps in its art the
+    // moment its own PNG is found — no layer waits for the rest of the
+    // stack. A layer with no file yet just stays an empty slot (no
+    // dashed frame, no label box), so loaded art is never covered.
+    WALLPAPER_LAYERS.forEach((name) => {
+      probeAsset(name)
+        .then((ok) => {
+          if (!ok) return;
+          const layer = document.querySelector('.wallpaper-layer[data-asset="' + name + '"]');
+          if (layer) {
+            const img = document.createElement('img');
+            img.className = 'asset-img';
+            img.src = 'assets/' + name + '.png';
+            img.alt = '';
+            layer.append(img);
           }
-          const layer = document.querySelector('.wallpaper-layer[data-asset="' + r.name + '"]');
-          if (!layer) return;
-          const img = document.createElement('img');
-          img.className = 'asset-img';
-          img.src = 'assets/' + r.name + '.png';
-          img.alt = '';
-          layer.append(img);
-        });
-        if (allPresent) {
-          const ph = document.getElementById('wallpaper-placeholder');
-          if (ph) ph.hidden = true;
-        }
-      })
-      .catch(() => {});
+          // Sky band slot: flip the flag; CSS shows the background + drift.
+          const band = document.querySelector('.sky-band[data-asset="' + name + '"]');
+          if (band) band.classList.add('has-asset');
+        })
+        .catch(() => {});
+    });
   }
 
   initAssets();

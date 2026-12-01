@@ -16,14 +16,15 @@ It has two jobs that must never fight each other:
 - The CRT monitor casing is a **light warm putty grey** (molded-plastic top-to-bottom gradient, mid-grey outer border, dark screen bezel kept so the glass still reads as inset) — a deliberate "salvaged 90s monitor" choice, not the default lilac. Exact colors live in `css/main.css` (`.crt`).
 - The wasteland vibe is **flavor only** (visuals, sounds, secrets). Icon and window names use 90s-desktop flavor (README.txt, My Documents, Order Form, etc.) but must stay instantly understandable. Internal ids and data files keep their plain names (about, my-corner, field-journal, …).
 - **All art is Knoxler's own.** Never use logos, sprites, or assets from other games or companies.
-- **Every art spot starts as a placeholder**: a box with a dashed border showing the asset name and exact pixel size (e.g. `WALLPAPER — 480×270`). Art must be swappable by replacing a file in `/assets/`, with no code changes.
+- **Every art spot starts as a placeholder**: a box with a dashed border showing the asset name and exact pixel size (e.g. an icon's `32×32`). Art must be swappable by replacing a file in `/assets/`, with no code changes. **Wallpaper is the exception:** each wallpaper layer fills in on its own the moment its PNG exists, and a missing layer just stays an empty slot (no dashed box), so loaded art is never covered by a placeholder.
 - Pixel art must render crisp: use `image-rendering: pixelated` and integer scaling.
 
 ### Art needed (placeholders until Knoxler draws them)
 
 | Asset | Size | Notes |
 |---|---|---|
-| Wallpaper — sky layer | 480×270 | Pastel/neon New Mexico desert dusk |
+| Wallpaper — sky base | full 480×270 canvas | `assets/wallpaper/sky/sky_base.png`; static backdrop behind all 7 bands, never drifts — **not drawn yet** |
+| Wallpaper — sky bands ×7 | each a full 480×270 canvas (band strip at its y, rest transparent) | Dusk sky split into 7 horizontal bands in `assets/wallpaper/sky/`; odd bands drift left, even right, slow (87.5–150s per loop); details + exact y-positions in `assets/README.md` |
 | Wallpaper — mountains layer | 480×270 | Transparent PNG |
 | Wallpaper — midground layer | 480×270 | Abandoned gas station, neon sign. Transparent PNG |
 | Desktop icons | 32×32 each | 13 of 14 done (about, projects, games, art, commissions, streams, reviews, school, achievements, journal, junk drawer, weblinks, recycle). Still needed: music (Jukebox) |
@@ -126,3 +127,7 @@ Rules:
 4. **Interactive** — layered parallax wallpaper, clickable wallpaper events, achievement popups.
 5. **The Room** — the wasteland hideout around the CRT: desk, lamp (horror-mode on-ramp), radio, polaroids, sticky notes, shelf, Mountain-Time sky window, key-hunt keys. Hidden on phones; room art as labeled placeholders.
 6. **Secrets** — key hunt, horror easter eggs, creepy frog.
+
+## Next up
+
+**Rework the phone experience.** On small screens the desktop currently becomes a tappable icon grid (see Must-haves). The goal is to rework the mobile/phone layout end-to-end so it feels intentional and polished rather than a shrunken desktop. *(Documented only — not started.)*

@@ -96,12 +96,14 @@ Open **[data/README.md](data/README.md)** for the step-by-step: it explains the 
 
 ## Adding art
 
-Art is swappable by dropping a PNG into `assets/` with the exact name — **no code changes**. File names and pixel sizes are in **[assets/README.md](assets/README.md)**. Until a file exists, a labeled dashed placeholder shows in its place (name + size).
+Art is swappable by dropping a PNG into `assets/` with the exact name — **no code changes**. File names and pixel sizes are in **[assets/README.md](assets/README.md)**. Until a file exists, icons and the frog show a labeled dashed placeholder (name + size). Wallpaper layers are the exception — a missing layer just stays an empty slot, so loaded art is never covered by a placeholder box.
 
 ### How the "placeholder → real art" swap works
 
-- **Desktop art** (icons, wallpaper, frog): each element has `data-asset="name"`. `js/main.js` does a `HEAD` check for `assets/name.png` and swaps in the image if it exists.
+- **Desktop art** (icons, wallpaper, frog): each element has `data-asset="name"`. `js/main.js` does a `HEAD` check for `assets/name.png` and swaps in the image if it exists. Wallpaper layers (static sky base, 7 drifting sky bands, mountains, midground, foreground) load **independently** — each fills in as soon as its own PNG exists, and a missing one stays an empty slot (no dashed box).
 - **Content images** (screenshots, art, badges): set in the data file. `js/lib.js` tries to load it and, if the file is missing, shows a labeled dashed box instead of a broken-image icon.
+
+**Wallpaper, current state:** mountains, foreground, and the 7 sky bands are in. The bands drift slowly (87.5–150s per loop; band 07 and the static sky base never move). The **sky base and midground have no files yet** — those slots stay empty until the PNGs land.
 
 ## Security rules (don't break these)
 
@@ -123,6 +125,8 @@ Art is swappable by dropping a PNG into `assets/` with the exact name — **no c
 - **Giscus is gated on `data/comments.json`:** while `repoId`/`categoryId` are blank, Junk Drawer shows "Comments are coming soon." and no giscus script loads. Fill both IDs and enable Discussions to switch it on.
 
 ## What's next (Phase 3 — Polish)
+
+**Next goal: rework the phone experience** — the mobile layout (currently a tappable icon grid) gets a proper end-to-end rework so it feels intentional, not a shrunken desktop. *(Planned, not started — see "Next up" in CLAUDE.md.)*
 
 Done: CRT boot animation ✅, flicker + scanlines ✅, frog assistant tips ✅, giscus comments code ✅ (still needs its IDs). Skipped for now: Jukebox.
 

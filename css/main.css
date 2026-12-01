@@ -127,7 +127,7 @@ a {
   padding-top: 8px;
 }
 
-/* ---------- wallpaper (4 stacked layers, per CLAUDE.md) ---------- */
+/* ---------- wallpaper (stacked layers, back-to-front, per CLAUDE.md) ---------- */
 
 .wallpaper,
 .wallpaper-layer {
@@ -144,15 +144,92 @@ a {
   image-rendering: pixelated;
 }
 
-/* Empty state: a faint dashed frame filling the whole screen behind
-   everything (like a real wallpaper), label small and out of the way. */
-.wallpaper-placeholder {
+/* ---------- wallpaper: sky (static base + 7 drifting bands) ----------
+   The dusk sky sits on a static base layer (sky_base.png — the
+   .wallpaper-layer in front of .wallpaper-sky, full 480×270 canvas,
+   never moves), then is split into 7 horizontal bands so each can
+   drift.
+   Each band is exported as a FULL 480×270 canvas layer: the band's
+   strip sits at its correct y-position, the rest is transparent. The
+   960×540 screen is exactly 2×, so every layer scales 2× with no
+   cropping — the same deal as the other wallpaper layers.
+   Each 480px-wide canvas tiles horizontally (repeat-x); the loop
+   travels exactly one tile, so the wrap is seamless as long as the
+   left/right edges match (solid color + a 4px-period dash pattern, and
+   480 is a multiple of 4, so it tiles perfectly).
+
+   Where each band sits in its canvas (art pixels, 480×270) — bands
+   02–07 include the 2px dashed line at their top, band 01 has none:
+     01: y  0– 19        02: y 20– 41
+     03: y 42– 63        04: y 64– 85
+     05: y 86–107        06: y108–129
+     07: y130–269
+   Band 07 fills to the bottom of the frame: it is the sky behind the
+   hills, so no gap can show no matter where their line falls. */
+
+.wallpaper-sky {
   position: absolute;
-  inset: 6px;
-  border: 2px dashed rgba(70, 55, 120, 0.3);
-  border-radius: 6px;
-  pointer-events: none;
-  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Each band is a full-screen layer at top 0 — the band's position lives
+   inside its 480×270 canvas, not in CSS. Bands stay empty (and inert)
+   until their PNG is dropped in: js/main.js HEAD-probes each file and
+   adds .has-asset, same pattern as the icon placeholders. */
+.sky-band {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 100% 100%; /* 480×270 canvas → 960×540, exactly 2× */
+  image-rendering: pixelated;
+}
+
+.sky-band[data-band="01"].has-asset { background-image: url("../assets/wallpaper/sky/sky_band_01.png"); }
+.sky-band[data-band="02"].has-asset { background-image: url("../assets/wallpaper/sky/sky_band_02.png"); }
+.sky-band[data-band="03"].has-asset { background-image: url("../assets/wallpaper/sky/sky_band_03.png"); }
+.sky-band[data-band="04"].has-asset { background-image: url("../assets/wallpaper/sky/sky_band_04.png"); }
+.sky-band[data-band="05"].has-asset { background-image: url("../assets/wallpaper/sky/sky_band_05.png"); }
+.sky-band[data-band="06"].has-asset { background-image: url("../assets/wallpaper/sky/sky_band_06.png"); }
+.sky-band[data-band="07"].has-asset { background-image: url("../assets/wallpaper/sky/sky_band_07.png"); }
+
+/* Drift (bands 01–06): odd left, even right; band 07 stays static
+   (it fills behind the hills). Each loop is exactly one 960px
+   tile, so the repeat-x pattern is seamless at the wrap. steps(960) =
+   one CSS pixel per step — the pixel art never lands on a fractional
+   position, so it stays crisp every frame. Speeds differ per band (top
+   band is "farthest" and slowest) and stay in the 87.5–150s range.
+   Gated on the Motion setting exactly like the CRT flicker/static, and
+   the two hard-off rules below guarantee it is completely gone (not
+   just frozen) when motion is off or the OS asks for reduced motion.
+   Nothing else moves: mountains, hills, pond, and frog live in the
+   static layers above. */
+html[data-motion="on"] .sky-band[data-band="01"].has-asset { animation: sky-drift-left 150s steps(960, end) infinite; }
+html[data-motion="on"] .sky-band[data-band="02"].has-asset { animation: sky-drift-right 125s steps(960, end) infinite; }
+html[data-motion="on"] .sky-band[data-band="03"].has-asset { animation: sky-drift-left 106.25s steps(960, end) infinite; }
+html[data-motion="on"] .sky-band[data-band="04"].has-asset { animation: sky-drift-right 137.5s steps(960, end) infinite; }
+html[data-motion="on"] .sky-band[data-band="05"].has-asset { animation: sky-drift-left 87.5s steps(960, end) infinite; }
+html[data-motion="on"] .sky-band[data-band="06"].has-asset { animation: sky-drift-right 118.75s steps(960, end) infinite; }
+/* Band 07 is static: it fills behind the hills, so it stays put. */
+
+@keyframes sky-drift-left {
+  from { background-position: 0 0; }
+  to   { background-position: -960px 0; }
+}
+
+@keyframes sky-drift-right {
+  from { background-position: 0 0; }
+  to   { background-position: 960px 0; }
+}
+
+html[data-motion="off"] .sky-band {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-band {
+    animation: none !important;
+  }
 }
 
 /* ---------- dashed placeholders ---------- */
@@ -180,19 +257,6 @@ a {
 .ph-note {
   font-size: 10px;
   letter-spacing: 0.05em;
-}
-
-.ph-wallpaper {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--taskbar-h) + 10px);
-  transform: translateX(-50%);
-  padding: 3px 10px;
-  white-space: nowrap;
-}
-
-.ph-wallpaper .ph-name {
-  font-size: 10px;
 }
 
 .asset-img {

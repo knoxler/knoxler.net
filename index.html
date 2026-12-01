@@ -19,18 +19,25 @@
     </div>
 
     <div class="screen" id="screen">
-      <!-- Wallpaper: 4 layers per CLAUDE.md. Layers stack; placeholder hides once all four exist. -->
+      <!-- Wallpaper per CLAUDE.md: static sky base, then 7 drifting bands
+           (drop-in PNGs in assets/wallpaper/sky/, see assets/README.md),
+           then mountains, midground, foreground. Stack back-to-front;
+           each layer shows its art as soon as its own PNG exists — a
+           missing layer stays an empty slot with no placeholder frame. -->
       <div class="wallpaper" aria-hidden="true">
-        <div class="wallpaper-layer" data-asset="wallpaper-sky"></div>
+        <div class="wallpaper-layer" data-asset="wallpaper/sky/sky_base"></div>
+        <div class="wallpaper-sky">
+          <div class="sky-band" data-band="01" data-asset="wallpaper/sky/sky_band_01"></div>
+          <div class="sky-band" data-band="02" data-asset="wallpaper/sky/sky_band_02"></div>
+          <div class="sky-band" data-band="03" data-asset="wallpaper/sky/sky_band_03"></div>
+          <div class="sky-band" data-band="04" data-asset="wallpaper/sky/sky_band_04"></div>
+          <div class="sky-band" data-band="05" data-asset="wallpaper/sky/sky_band_05"></div>
+          <div class="sky-band" data-band="06" data-asset="wallpaper/sky/sky_band_06"></div>
+          <div class="sky-band" data-band="07" data-asset="wallpaper/sky/sky_band_07"></div>
+        </div>
         <div class="wallpaper-layer" data-asset="wallpaper-mountains"></div>
         <div class="wallpaper-layer" data-asset="wallpaper-midground"></div>
         <div class="wallpaper-layer" data-asset="wallpaper-foreground"></div>
-        <div class="wallpaper-placeholder" id="wallpaper-placeholder">
-          <div class="ph-box ph-wallpaper">
-            <span class="ph-name">WALLPAPER — 480×270</span>
-            <span class="ph-note">4 layers: sky · mountains · midground · foreground</span>
-          </div>
-        </div>
       </div>
 
       <!-- Desktop icons: 90s-desktop flavored names (README.txt, My Documents, …) -->
