@@ -1,8 +1,14 @@
 {
-  "email": "example@example.com",
+  "email": "knoxlerr@gmail.com",
   "links": [
-    { "label": "GitHub", "url": "https://github.com/example" },
-    { "label": "Twitch", "url": "https://twitch.tv/example" },
-    { "label": "YouTube", "url": "https://youtube.com/@example" }
+    { "label": "VGEN (Commissions)", "url": "https://vgen.co/knoxler", "featured": true },
+    { "label": "Twitch", "url": "https://www.twitch.tv/knoxler", "featured": true },
+    { "label": "Instagram", "url": "https://www.instagram.com/knoxler/", "featured": true },
+    { "label": "Discord", "url": "https://discord.com/invite/ZumX6G7h5X", "featured": true },
+    { "label": "Ko-Fi", "url": "https://ko-fi.com/knoxler" },
+    { "label": "Etsy", "url": "https://www.etsy.com/shop/Knoxler" },
+    { "label": "YouTube", "url": "https://www.youtube.com/channel/UCQ9WPpgG0a9QlVbDkeSM18Q?sub_confirmation=1" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@knoxler" },
+    { "label": "Twitter", "url": "https://twitter.com/Knoxler_" }
   ]
 }

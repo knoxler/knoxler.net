@@ -41,6 +41,8 @@ The full plan, art direction, and rules live in **[CLAUDE.md](CLAUDE.md)**. Read
 - **Giscus comments** (`K.comments` in `js/lib.js`, at the bottom of the **Junk Drawer** window) — the code is done. It reads config from **`data/comments.json`** and, while `repoId`/`categoryId` are still blank, shows "Comments are coming soon." and loads nothing from giscus. To turn comments on: fill both IDs in that file (from the giscus.app embed generator) and turn **Discussions** on in the repo (which needs to be public). The CSP already allows giscus; because it blocks the style tag giscus adds, the frame's `width: 100%` lives in `css/content.css`.
 - **Jukebox** — removed from the desktop (no icon, no Start-menu entry). The window idea stays for a later phase (Phase 5 room radio, etc.).
 - **Desktop icon labels** — folder names and the "32×32" placeholder labels inside icon slots are white with a dark drop shadow, so they read on the wallpaper. The frog placeholder keeps its dashed frame.
+- **Single-click icons** (`js/main.js`) — desktop folders open on one click (web behavior, not Win98 double-click); Enter/Space still work for keyboard. The frog tips that said "double-click" now just say "click" (`data/frog-tips.json`).
+- **Weblinks filled in** — `data/find-me.json` now holds the real contact email and account links. The first four (VGEN, Twitch, Instagram, Discord) are marked `"featured": true` and render as a larger featured row at the top of the Weblinks window (`js/render-findme.js`, style in `css/content.css`); the rest (Ko-Fi, Etsy, YouTube, TikTok, Twitter) follow in the regular grid. Quick View's contact section reads the same file, so it's updated too.
 
 ---
 

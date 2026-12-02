@@ -384,15 +384,12 @@
   }
 
   // ---------- desktop icons ----------
-  // Double-click opens (mouse). Single tap opens (touch).
+  // One click opens (web, not a real desktop).
   // Enter / Space opens (keyboard).
   document.querySelectorAll('.icon[data-window]').forEach((icon) => {
     const folder = FOLDERS.find((f) => f.id === icon.dataset.window);
     if (!folder) return;
-    icon.addEventListener('dblclick', () => showFolder(folder));
-    icon.addEventListener('click', () => {
-      if (isCoarse()) showFolder(folder);
-    });
+    icon.addEventListener('click', () => showFolder(folder));
     icon.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();

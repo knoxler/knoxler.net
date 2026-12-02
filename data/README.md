@@ -38,7 +38,7 @@ When in doubt: copy an existing example entry, paste a new one right after it, a
 | `commissions.json` | What you offer + example pieces | Change the `intro` text; add pieces to the `examples` list; point `contact.url` at your Ko-fi / VGen link |
 | `streams.json` | Twitch/YouTube + favorite clips | Change `channels` links; add clips to the `clips` list |
 | `school.json` | Courses and what you learned | Copy one object in the `entries` list; set `title` and `note` |
-| `find-me.json` | Email + every social link | Change `email`; add or edit items in the `links` list |
+| `find-me.json` | Email + every social link | Change `email`; add or edit items in the `links` list. Set `"featured": true` on a link to put it in the bigger featured row at the top of the Weblinks window |
 | `achievements.json` | Your Steam-style profile | Copy one object in the `achievements` list; set `name`, `description`, `points`, `badge`, `category` (Work, Art, Streaming, or Life), and `locked` (`true` = a future goal — add a `hint` for those). The total score is added up by the site automatically, so you never add it yourself |
 | `field-journal.json` | Travel / camping / truck / dirt bike photos | Copy one object in the `entries` list; set `title`, `image`, `note` |
 | `my-corner.json` | Favorite repos, games, things to share | Copy one object in the `things` list; set `title`, `note`, `url` |
