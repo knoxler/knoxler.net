@@ -114,6 +114,9 @@
 
   // ---------- image viewer (My Pictures + Travel Log) ----------
   // cfg: { image, alt, note } — the field names in each data entry.
+  // Optional: start (index to open at), back { label, fn } (extra button,
+  // e.g. "← Folders"), rewrite(item) → item (map a data entry to the item
+  // actually shown, e.g. join a folder path onto the image src).
   K.viewer = function (root, items, cfg) {
     cfg = cfg || {};
     const imgKey = cfg.image || 'image';
@@ -123,6 +126,11 @@
     if (!items.length) {
       root.append(K.el('p', 'empty-msg', 'No images yet — add some to the data file.'));
       return;
+    }
+
+    function entry(i) {
+      const it = items[((i % items.length) + items.length) % items.length];
+      return cfg.rewrite ? cfg.rewrite(it) : it;
     }
 
     let idx = 0;
@@ -138,12 +146,18 @@
     next.setAttribute('aria-label', 'Next image');
     const bar = K.el('div', 'viewer-bar');
     bar.append(prev, counter, next);
+    if (cfg.back && cfg.back.fn) {
+      const b = K.el('button', 'viewer-btn gallery-back', cfg.back.label || 'Back');
+      b.type = 'button';
+      b.addEventListener('click', function () { cfg.back.fn(); });
+      bar.append(b);
+    }
     wrap.append(imgHolder, caption, bar);
     root.append(wrap);
 
     function show(i) {
       idx = ((i % items.length) + items.length) % items.length;
-      const it = items[idx];
+      const it = entry(idx);
       const src = it[imgKey];
       if (!src) {
         imgHolder.replaceChildren(K.phBox('IMAGE', 'image missing'));
@@ -151,6 +165,8 @@
         const img = document.createElement('img');
         img.className = 'content-img';
         img.alt = it[altKey] || '';
+        img.draggable = false;
+        img.addEventListener('dragstart', function (e) { e.preventDefault(); });
         img.addEventListener('error', function () {
           imgHolder.replaceChildren(K.phBox(src, 'image not found yet'));
         });
@@ -182,7 +198,7 @@
     }
     document.addEventListener('keydown', onKey);
 
-    show(0);
+    show(cfg.start || 0);
   };
 
   // ---------- achievements ----------

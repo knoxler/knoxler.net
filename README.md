@@ -26,7 +26,8 @@ The full plan, art direction, and rules live in **[CLAUDE.md](CLAUDE.md)**. Read
 - **Every content window reads from its JSON file** — no hard-coded text (window names below are the 90s-flavored desktop labels):
   - README.txt, Order Form, knoxlerTV, My School, Junk Drawer, Weblinks → clean simple layouts.
   - **My Documents / Games** → cards (screenshot, role, tech chips, description, link buttons); Games can be flagged **"coming soon."**
-  - **My Pictures / Travel Log** → an image viewer (prev/next buttons, **arrow keys** to move, **Esc** to close).
+  - **My Pictures** → folder-based gallery: **Commissions / Fan Art / Originals** folders → thumbnails → big view (prev/next, **arrow keys**, **Esc** closes, "← Folders" goes back).
+  - **Travel Log** → an image viewer (prev/next buttons, **arrow keys** to move, **Esc** to close).
   - **Guestbook** → cards with optional cover + rating badge, each linking to the full review.
   - **Trophy Case** → a big total score at top (sum of **unlocked** points), grouped by Work / Art / Streaming / Life, locked ones dimmed with a hint.
 - **Quick View** (`quick.html`) — the clean one-page recruiter view, filled from the same data: projects, games (with role), recent reviews, skills, resume, contact.
@@ -66,6 +67,7 @@ npx serve .
 index.html            The desktop (CRT + windows)
 quick.html            Quick View / Resume Mode (clean recruiter page)
 404.html              Error page
+robots.txt            Blocks known AI-training crawlers
 
 css/
   main.css            Desktop shell: monitor, icons, windows, taskbar, start menu, mobile
@@ -81,9 +83,15 @@ js/
 
 data/
   *.json              The content (one file per window)
+  gallery.json        My Pictures gallery: the folders + the images in each (the script updates it)
   frog-tips.json      Frog assistant tips (Phase 3) — a plain array of strings
   comments.json       Giscus comment config for the Junk Drawer window (repo + category IDs)
   README.md           How to add/edit content — a non-coder guide
+
+pictures/             Processed gallery art (commissions/ fan-art/ originals/) — this is what goes to the site
+art-inbox/            YOUR inbox — original art + posted/ archive. In .gitignore, never uploaded
+scripts/
+  process_art.mjs     The inbox → gallery script (resize, watermark, strip metadata, update gallery.json)
 
 assets/
   README.md           How to drop in art (exact file names + sizes)
@@ -108,6 +116,75 @@ Art is swappable by dropping a PNG into `assets/` with the exact name — **no c
 
 **Wallpaper, current state:** mountains, foreground, and the 7 sky bands are in. The bands drift slowly (87.5–150s per loop; band 07 and the static sky base never move). The **sky base and midground have no files yet** — those slots stay empty until the PNGs land.
 
+## Adding your art (the My Pictures inbox)
+
+The My Pictures window is a folder-based gallery (Commissions / Fan Art / Originals). You never touch the code to add art — you drop files into an **inbox** and run **one script**.
+
+### One-time setup (Windows)
+
+The script uses Node.js + sharp. If you don't have Node, install it from nodejs.org, then, in a cmd window:
+
+```
+cd C:\Users\ktjhu\knoxler.net
+npm install
+```
+
+That's the only install. (You only need it the first time.)
+
+### Where the inbox is and what goes where
+
+The inbox lives at **`art-inbox/`** in the project root, with a subfolder per gallery — put each image in the one that matches:
+
+| Subfolder            | Shows up in (My Pictures) |
+|---|---|
+| `art-inbox/commissions/` | Commissions |
+| `art-inbox/fan-art/`     | Fan Art |
+| `art-inbox/originals/`   | Originals |
+| `art-inbox/posted/`      | where processed originals are moved (you never drop files here) |
+
+PNG, JPEG, and WebP all work.
+
+### Run it
+
+Open cmd, make sure you're in the project folder, then:
+
+```
+cd C:\Users\ktjhu\knoxler.net
+node scripts\process_art.mjs
+```
+
+No other inputs. One run processes **everything** sitting in the three inbox folders.
+
+### What the script does
+
+For every image in the inbox it:
+
+1. resizes so the longest side is **1500px** (smaller images are left alone — never upscaled),
+2. bakes in the correct photo rotation (EXIF orientation),
+3. adds a **semi-transparent "@knoxler" watermark tiled across the whole image** (white with a dark edge so it shows on light and dark art; it's spread over the whole picture, so cropping a corner doesn't remove it),
+4. **strips all metadata** — EXIF, GPS/location, camera/device, software, timestamps, XMP, IPTC, embedded thumbnails — and converts the colors to **sRGB**, the web standard, so they display the same in every browser,
+5. saves the finished image into **`pictures/<gallery>/`** (PNG stays PNG, JPEG stays JPEG),
+6. adds it to **`data/gallery.json`** so the site shows it (no code edits),
+7. **moves the original** into **`art-inbox/posted/`** as `<gallery>__<filename>` — originals are never deleted or edited, and moving them out of the inbox means nothing gets processed twice.
+
+It prints a short summary of what it did.
+
+### Then put it on the site
+
+```
+git add pictures data/gallery.json
+git commit -m "Art: new pieces"
+git push
+```
+
+That's it — GitHub Pages picks it up.
+
+### Good to know
+
+- **`art-inbox/` is in `.gitignore`** — the originals and the `posted/` archive **never get committed or pushed**. Only the processed files in `pictures/` ever go to GitHub.
+- **Adding a new gallery folder later:** make `pictures/<name>/` and `art-inbox/<name>/`, add one entry to the `folders` list in `data/gallery.json` (`id`, `name`, `path`, `images`), and add the id to the `GALLERIES` list at the top of `scripts/process_art.mjs`. (Even if you skip the last step, the script still lists any image you point it at — but the clean way is all three.)
+- **Protection against scrapers:** `robots.txt` blocks the known AI-training crawlers, the pages carry `noai, noimageai` robot meta tags, and the gallery images block right-click and drag. (None of this is a real wall — it's discouragement, and the watermark is the part that survives anyway.)
+
 ## Security rules (don't break these)
 
 - **Static only** — no server, no database, no accounts. No secrets, keys, or tokens in the repo.
@@ -117,6 +194,7 @@ Art is swappable by dropping a PNG into `assets/` with the exact name — **no c
 - All text is set with `textContent`, **never** `innerHTML`.
 - **Strict CSP** in each HTML `<head>`: local scripts/styles only, plus giscus. No inline scripts or inline styles.
 - Games link out to **itch.io** — never host an `.exe` on this site.
+- **AI-scraper discouragement:** `robots.txt` disallows the known AI-training crawlers, the page `<head>`s carry `noai, noimageai` robot tags, and My Pictures images block right-click and drag. Strip EXIF (the script does this) and keep `art-inbox/` out of git.
 
 ## Notes & gotchas
 

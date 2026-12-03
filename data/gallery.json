@@ -1,0 +1,22 @@
+{
+  "folders": [
+    {
+      "id": "commissions",
+      "name": "Commissions",
+      "path": "pictures/commissions/",
+      "images": []
+    },
+    {
+      "id": "fan-art",
+      "name": "Fan Art",
+      "path": "pictures/fan-art/",
+      "images": []
+    },
+    {
+      "id": "originals",
+      "name": "Originals",
+      "path": "pictures/originals/",
+      "images": []
+    }
+  ]
+}

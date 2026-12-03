@@ -1,0 +1,9 @@
+# Local art inbox — original files must NEVER be committed or pushed.
+# Only the processed images in pictures/ go on the site.
+art-inbox/
+
+# Local Node deps for the art-processing tool (not part of the served site)
+node_modules/
+
+# Local Claude Code permission settings (per-machine, never shared)
+.claude/settings.local.json

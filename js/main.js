@@ -345,7 +345,7 @@
     about: 'about.json',
     projects: 'projects.json',
     games: 'games.json',
-    art: 'art.json',
+    art: 'gallery.json',
     commissions: 'commissions.json',
     streams: 'streams.json',
     reviews: 'reviews.json',

@@ -1,0 +1,12 @@
+{
+  "name": "knoxler.net-tools",
+  "private": true,
+  "type": "module",
+  "description": "Local dev tools for knoxler.net (art inbox processor). Not part of the served static site.",
+  "scripts": {
+    "process-art": "node scripts/process_art.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

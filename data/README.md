@@ -34,7 +34,7 @@ When in doubt: copy an existing example entry, paste a new one right after it, a
 | `about.json` | Your intro, skills list, resume link | Add a skill to the `skills` list; change `intro` paragraphs; point `resume.url` at your PDF |
 | `projects.json` | Programming projects | Copy one object in the `projects` list; set `title`, `description`, `role`, `screenshot`, `tech` (a list like `["Java"]`), `links` (a list of `{ "label": "...", "url": "..." }`), and `playable` (`true` or `false`) |
 | `games.json` | Games you made art for | Same as projects, plus `comingSoon` (`true` shows the "coming soon" teaser). Link out to itch.io — never upload an `.exe` to the site |
-| `art.json` | Gallery pieces | Copy one object in the `art` list; set `title`, `image`, `note` |
+| `gallery.json` | My Pictures gallery — the folders and the images in each | The inbox script (`scripts/process_art.mjs`) fills the `images` lists for you. To add by hand: copy one object in a folder's `images` list; set `src` (file name inside that folder's `pictures/` folder) and `title` |
 | `commissions.json` | What you offer + example pieces | Change the `intro` text; add pieces to the `examples` list; point `contact.url` at your Ko-fi / VGen link |
 | `streams.json` | Twitch/YouTube + favorite clips | Change `channels` links; add clips to the `clips` list |
 | `school.json` | Courses and what you learned | Copy one object in the `entries` list; set `title` and `note` |
